@@ -1,66 +1,124 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import Navbar from '@/components/Navbar';
+import CreateHelp from '@/components/CreateHelp';
+import HelpCard from '@/components/HelpCard';
+import FriendsList from '@/components/FriendsList';
+import { useMimAjude } from '@/lib/store';
+import { useAuth } from '@/lib/AuthContext';
+import styles from './page.module.css';
+import { useState } from 'react';
+import Link from 'next/link';
 
 export default function Home() {
+  const { posts, currentUser, updateHelpPhrase, updateProfileImage, loading, updateBirthDate, deleteUserAccount } = useMimAjude();
+  const { user } = useAuth();
+  const [isEditingPhrase, setIsEditingPhrase] = useState(false);
+  const [newPhrase, setNewPhrase] = useState('');
+
+  if (loading) {
+    return (
+      <div className={styles.loadingContainer}>
+        <div className={styles.loader}></div>
+        <p>Se preparando para Ajudar</p>
+      </div>
+    );
+  }
+
+  const handleSavePhrase = () => {
+    updateHelpPhrase(newPhrase);
+    setIsEditingPhrase(false);
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className={styles.main}>
+      <Navbar />
+
+      <div className={styles.contentLayout}>
+        {/* Sidebar Left: Profile Info or Login CTA */}
+        <aside className={styles.sidebar}>
+          {user && currentUser ? (
+            <div className={`glass ${styles.profileCard}`}>
+              <div className={styles.profileHeader}>
+                <img
+                  src={currentUser.imagem || '/default-avatar.png'}
+                  alt="Profile"
+                  className={styles.largeAvatar}
+                  onClick={() => {
+                    const url = prompt('Nova URL da imagem:', currentUser.imagem || '');
+                    if (url) updateProfileImage(url);
+                  }}
+                />
+                <h3>{currentUser.nome}</h3>
+                <p className={styles.statusLabel}>{currentUser.status}</p>
+              </div>
+
+              <div className={styles.phraseSection}>
+                <label>Minha Frase de Ajuda</label>
+                {isEditingPhrase ? (
+                  <div className={styles.editPhrase}>
+                    <textarea
+                      defaultValue={currentUser.ajudaFrase || ''}
+                      onChange={(e) => setNewPhrase(e.target.value)}
+                    />
+                    <div className={styles.phraseActions}>
+                      <button onClick={handleSavePhrase} className={styles.saveBtn}>Salvar</button>
+                      <button onClick={() => setIsEditingPhrase(false)}>Cancelar</button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className={styles.displayPhrase} onClick={() => setIsEditingPhrase(true)}>
+                    <p>"{currentUser.ajudaFrase || 'Clique para adicionar uma frase...'}"</p>
+                  </div>
+                )}
+              </div>
+
+              <div className={styles.stats}>
+                <div className={styles.statItem}>
+                  <span>Amigos</span>
+                  <strong>{currentUser.ajudAmigos.length}</strong>
+                </div>
+                <div className={styles.statItem} onClick={() => {
+                  const date = prompt('Data de Nascimento:', currentUser.dataNascimento);
+                  if (date !== null) updateBirthDate(date);
+                }}>
+                  <span>Nascimento</span>
+                  <strong>{currentUser.dataNascimento || 'Definir'}</strong>
+                </div>
+              </div>
+
+              <button onClick={deleteUserAccount} className={styles.deleteAccountBtn}>
+                Apagar Minha Conta
+              </button>
+            </div>
+          ) : (
+            null /* Removido conforme solicitado anteriormente */
+          )}
+        </aside>
+
+        {/* Main Feed */}
+        <section className={styles.feed}>
+          {user ? <CreateHelp /> : (
+            <div className={`glass ${styles.loginFeedCTA}`}>
+              <h2 className="title-gradient">Pronto para ajudar ou ser ajudado?</h2>
+              <p>Conecte-se para participar da nossa rede de apoio.</p>
+              <Link href="/login" className={styles.ctaBtn}>
+                Começar Agora
+              </Link>
+            </div>
+          )}
+          <div className={styles.postsList}>
+            {posts.map(post => (
+              <HelpCard key={post.id} post={post} />
+            ))}
+          </div>
+        </section>
+
+        {/* Sidebar Right: Friends & Info */}
+        <aside className={styles.sidebarRight}>
+          {user && <FriendsList />}
+        </aside>
+      </div>
+    </main>
   );
 }

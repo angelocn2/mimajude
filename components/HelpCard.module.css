@@ -1,0 +1,215 @@
+.card {
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.authorInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.authorName {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.concludeBtn {
+    background: var(--success);
+    color: white;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.content {
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--foreground);
+}
+
+.message {
+    color: #475569;
+    line-height: 1.6;
+}
+
+.postImage {
+    width: 100%;
+    border-radius: var(--radius);
+    margin-top: 1rem;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid var(--card-border);
+    padding-top: 1rem;
+}
+
+.actionBtn {
+    background: rgba(0, 0, 0, 0.03);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.actionBtn:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.deleteBtn {
+    margin-left: auto;
+    background: transparent;
+    color: #ef4444;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.ajudinhas {
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: var(--radius);
+    padding: 1rem;
+}
+
+.commentTitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+.comment {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.miniAvatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.commentBody {
+    background: white;
+    padding: 0.6rem 1rem;
+    border-radius: 1rem;
+    flex: 1;
+}
+
+.commentAuthor {
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: block;
+}
+
+.commentText {
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.commentForm {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.commentInput {
+    flex: 1;
+    font-size: 0.85rem;
+}
+
+.sendBtn {
+    background: var(--primary);
+    color: white;
+    padding: 0 1rem;
+    font-weight: 600;
+}
+
+.concluded {
+    opacity: 0.8;
+}
+
+.concludedOverlay {
+    position: absolute;
+    top: 1rem;
+    right: -2rem;
+    background: var(--success);
+    color: white;
+    padding: 0.5rem 3rem;
+    transform: rotate(45deg);
+    font-weight: 900;
+    font-size: 0.7rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 640px) {
+    .card {
+        padding: 1rem;
+    }
+
+    .title {
+        font-size: 1.1rem;
+    }
+
+    .message {
+        font-size: 0.95rem;
+    }
+
+    .actionBtn {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .deleteBtn {
+        width: 100%;
+        text-align: center;
+        margin-top: 0.5rem;
+    }
+}

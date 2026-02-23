@@ -1,0 +1,146 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2.5rem;
+    margin: 1.5rem auto;
+    max-width: 1300px;
+    border-radius: var(--radius);
+    position: sticky;
+    top: 1.5rem;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.userSection {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.userDetails {
+    display: flex;
+    flex-direction: column;
+}
+
+.userName {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.status {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+    width: min-content;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.active {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+}
+
+.paused {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--accent);
+}
+
+.statusToggle {
+    background: var(--primary);
+    color: white;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+}
+
+.statusToggle:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
+}
+
+.loginBtn {
+    background: var(--foreground);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+}
+
+.loginBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logoutBtn {
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.logoutBtn:hover {
+    color: #ef4444;
+}
+
+/* TABLET & IPAD PRO OPTIMIZATION */
+@media (max-width: 1366px) {
+    .navbar {
+        margin: 1rem;
+        padding: 1rem 2rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .userSection {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.75rem 1.25rem;
+        margin: 0.75rem;
+    }
+
+    .userName,
+    .status,
+    .userDetails {
+        display: none;
+    }
+
+    .statusToggle {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+}
